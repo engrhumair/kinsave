@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Join your family on KinSave</title><link rel="stylesheet" href="style.css">
+<style>.btn{display:block;text-align:center;padding:14px 18px;border-radius:12px;background:#0f766e;color:#fff;text-decoration:none;font-weight:700;margin:12px 0}.btn.alt{background:#fff;color:#0f766e;border:2px solid #0f766e}.code{font-size:26px;font-weight:800;letter-spacing:2px;background:#fff;border:1px solid #cfe5e3;border-radius:12px;padding:12px 16px;text-align:center;margin:12px 0}</style></head>
+<body><main><h1>Join your family</h1>
+<p class="meta">Someone invited you to KinSave, a calm family expense tracker.</p>
+<p>Your family code:</p>
+<div class="code" id="code">...</div>
+<a class="btn" id="open" href="#">Open KinSave</a>
+<a class="btn alt" href="https://play.google.com/store/apps/details?id=com.kinsave.app">Install from Google Play</a>
+<p class="meta">New here? Install the app first, create your account, tap "I am joining my family" and type the code above.</p>
+<nav><a href="index.html">KinSave</a><a href="privacy.html">Privacy Policy</a></nav></main>
+<script>
+var c=(new URLSearchParams(location.search).get('code')||'').replace(/[^a-zA-Z0-9]/g,'').toLowerCase();
+document.getElementById('code').textContent=c||'(no code in this link)';
+document.getElementById('open').href=c?'kinsave:///join?code='+encodeURIComponent(c):'kinsave:///';
+</script></body></html>
