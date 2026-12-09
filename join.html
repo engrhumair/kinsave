@@ -5,11 +5,12 @@
 <p>Your family code:</p>
 <div class="code" id="code">...</div>
 <a class="btn" id="open" href="#">Open KinSave</a>
-<a class="btn alt" href="https://play.google.com/store/apps/details?id=com.kinsave.app">Install from Google Play</a>
+<a class="btn alt" id="install" href="https://play.google.com/store/apps/details?id=com.kinsave.app">Install from Google Play</a>
 <p class="meta">New here? Install the app first, create your account, tap "I am joining my family" and type the code above.</p>
 <nav><a href="index.html">KinSave</a><a href="privacy.html">Privacy Policy</a></nav></main>
 <script>
 var c=(new URLSearchParams(location.search).get('code')||'').replace(/[^a-zA-Z0-9]/g,'').toLowerCase();
 document.getElementById('code').textContent=c||'(no code in this link)';
+if(c)document.getElementById('install').href='https://play.google.com/store/apps/details?id=com.kinsave.app&referrer='+encodeURIComponent('code='+c);
 document.getElementById('open').href=c?'kinsave:///join?code='+encodeURIComponent(c):'kinsave:///';
 </script></body></html>
